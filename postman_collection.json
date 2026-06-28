@@ -1,0 +1,103 @@
+{
+  "info": {
+    "name": "Seismic Monitor API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Earthquakes",
+      "item": [
+        {
+          "name": "Get all earthquakes",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/earthquakes"
+          }
+        },
+        {
+          "name": "Filter by magnitude",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8000/earthquakes?min_magnitude=2.0&max_magnitude=5.0",
+              "query": [
+                {"key": "min_magnitude", "value": "2.0"},
+                {"key": "max_magnitude", "value": "5.0"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by location",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8000/earthquakes?location=Alaska",
+              "query": [{"key": "location", "value": "Alaska"}]
+            }
+          }
+        },
+        {
+          "name": "Paginated earthquakes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8000/earthquakes?page=1&page_size=5",
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "page_size", "value": "5"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Metrics",
+      "item": [
+        {
+          "name": "Get all metrics",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/metrics"
+          }
+        },
+        {
+          "name": "Filter by window",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8000/metrics?window=2026-06-28T17",
+              "query": [{"key": "window", "value": "2026-06-28T17"}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Get all reports",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/reports"
+          }
+        },
+        {
+          "name": "Filter by date range",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8000/reports?start_date=2026-06-28T00:00:00&end_date=2026-06-28T23:59:59",
+              "query": [
+                {"key": "start_date", "value": "2026-06-28T00:00:00"},
+                {"key": "end_date", "value": "2026-06-28T23:59:59"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
